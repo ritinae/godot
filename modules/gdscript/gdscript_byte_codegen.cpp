@@ -1929,6 +1929,11 @@ void GDScriptByteCodeGenerator::write_return(const Address &p_return_value) {
 				append(p_return_value);
 				append(script_idx);
 			} break;
+			case GDScriptDataType::GDTRAIT: {
+				WARN_PRINT("FIXME: emitting untyped return for trait");
+				append_opcode(GDScriptFunction::OPCODE_RETURN);
+				append(p_return_value);
+			} break;
 			default: {
 				ERR_PRINT("Compiler bug: unresolved return.");
 
